@@ -104,7 +104,8 @@ curriculo-automatizado/
 
 Este projeto foi desenhado para uso **pessoal**.
 - Seus dados ficam em `data/curriculo.db` (SQLite local).
-- O `.gitignore` exclui `.env` e os arquivos de `data/`, mas não afeta o que já foi versionado. Antes de publicar um fork, confira com `git ls-files data/`.
+- O banco não acompanha o repositório. Para criar as tabelas vazias, rode `python -c "from database import init_db; init_db()"` dentro de `src/`. O preenchimento do perfil é manual, pois ainda não há tela nem script de importação.
+- O `.gitignore` exclui `.env` e os arquivos de `data/`. Nunca use `git add -f` nessa pasta.
 
 ---
 
