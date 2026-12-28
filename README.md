@@ -4,13 +4,12 @@
 
 ![Status](https://img.shields.io/badge/Status-Active-success)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.28%2B-red)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.54-red)
 ![Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
 
 ## 📋 Visão Geral
 
-O **Nexus AI Recruiter** é uma ferramenta de "Hyper-Personalization" para processos seletivos de TI. Ele não apenas "edita" um currículo, mas **reescreve** a narrativa profissional do candidato para se alinhar matematicamente com a descrição da vaga (JD), utilizando uma arquitetura de agentes (LangGraph) e um prompt de engenharia avançada ("Super Prompt").
+O **Nexus AI Recruiter** é uma ferramenta de "Hyper-Personalization" para processos seletivos de TI. Ele não apenas "edita" um currículo, mas **reescreve** a narrativa profissional do candidato para se alinhar com a descrição da vaga (JD), utilizando uma arquitetura de agentes (LangGraph) e um prompt de engenharia avançada ("Super Prompt").
 
 ## ✨ Funcionalidades V9.0 ("Super App")
 
@@ -65,6 +64,8 @@ streamlit run src/app.py
 ```
 O app abrirá em `http://localhost:8501`.
 
+> A pasta `templates/` não vem no repositório, porque o `.gitignore` exclui arquivos `.docx`. Sem os quatro templates listados abaixo, o app avisa que falta o arquivo e não gera o currículo.
+
 ---
 
 ## 📂 Estrutura do Projeto
@@ -77,8 +78,8 @@ curriculo-automatizado/
 │   ├── database.py      # Camada de Dados (SQLite + SQLAlchemy)
 │   └── translations.py  # Internacionalização e Config de Templates
 ├── data/
-│   └── curriculo.db     # Seu banco de dados pessoal (não versionado)
-├── templates/
+│   └── curriculo.db     # Seu banco de dados pessoal
+├── templates/           # Não versionada: crie com seus próprios .docx
 │   ├── base_template.docx      # Template Dev PT
 │   ├── base_template_en.docx   # Template Dev EN
 │   ├── support_template.docx   # Template Suporte PT
@@ -103,7 +104,7 @@ curriculo-automatizado/
 
 Este projeto foi desenhado para uso **pessoal**.
 - Seus dados ficam em `data/curriculo.db` (SQLite local).
-- O arquivo `.gitignore` garante que seu banco de dados e suas chaves de API nunca subam para o GitHub.
+- O `.gitignore` exclui `.env` e os arquivos de `data/`, mas não afeta o que já foi versionado. Antes de publicar um fork, confira com `git ls-files data/`.
 
 ---
 
